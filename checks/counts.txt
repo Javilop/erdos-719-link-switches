@@ -1,0 +1,12 @@
+k=2, n=5: 1024 families, 9984 packings, 7234 with markers
+  2551 maximum with markers, 513 uniform pressure certificates
+  356 switches, 181 restarts after switches
+k=3, n=5: 1024 families, 9984 packings, 9799 with markers
+  3916 maximum with markers, 973 uniform pressure certificates
+  277 switches, 238 restarts after switches
+  8284 two-face checks including 4923 explicit augmentations
+384 restrictions of the common-tip example and the odd circuit
+3888 lifted link tests, 52128 outside rows checked for extension
+four parts: 672 rows, 83 packed, 249 faces
+dual obstruction checked: demand 2, total benefit 1
+15 negative controls rejected for the expected reasons

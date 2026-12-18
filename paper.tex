@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Switches in links of simplex families},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.16}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-link-switches}{\texttt{github.com/Javilop/erdos-719-link-switches}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\ifodd#1\relax\newpage\else\par\medskip\fi\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Switches in links of simplex families\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+In the link reduction for Erdős--Sauer, a cover may leave
+members of one packing unpaid. We exploit this allowance by
+moving to a second packing and buying all but one face of
+each of its members. A matching condition makes each move
+irreversible. We give a polynomial algorithm, a local test
+with a dual obstruction, and a separate full cover theorem
+assuming two low-multiplicity faces per packed member.
+
+\sect{1}{The switch theorem}
+Let $\F$ be a finite family of distinct $k$-sets, $k\ge2$.
+A \emph{face} has size $k-1$. Its degree is the number of
+members containing it. A face \emph{pays for} every member
+containing it. Members \emph{touch} if they share a face,
+including when equal. A packing consists of pairwise
+nontouching members, called rows.
+
+A marking of a packing $P$ chooses one face $b_U$ per row
+$U\in P$ so that the lists
+\[
+             L_U=\{X\in\F:b_U\subset X\}
+\]
+have size at most two and are pairwise disjoint.
+
+\heading{Theorem 1}
+If $P$ is a maximum packing with a marking, then
+$\F\ol P$ can be covered by at most $(k-1)|P|$ faces.
+If every packing has a marking, one can find a packing and
+such a cover in polynomial time, without computing a maximum.
+For nonempty $\F$ the output packing is nonempty.
+
+\newsec{2}{Moving away from the reference packing}
+Keep $P$ fixed for one phase. At all times have a current
+packing $Q$ given by a choice $q_U\in L_U$ for every $U\in P$.
+Start at $q_U=U$. Take
+\[
+ C(Q)=\bigcup_{U\in P}
+       \left(\db{q_U}{k-1}\ol\{b_U\}\right).
+\]
+These $(k-1)|P|$ faces pay for $Q$ itself. If they cover
+$\F\ol P$, return \emph{the reference packing $P$}
+and $C(Q)$.
+
+\heading{A switch}
+Otherwise choose an unpaid $T\notin P$.
+If it touches a current row $q_U$, it must contain $b_U$.
+Thus $T\in L_U$, and by disjointness it touches no other
+current row. Also $T\ne q_U$.
+As $U\in L_U$ and $T\ne U$, the two distinct members
+$q_U,T$ must be $U,T$ in that order. Replacing $q_U$ by $T$ preserves the packing and increases
+$|\{V\in P:q_V\ne V\}|$ by one. This permits at most
+$|P|$ switches per phase.
+
+\heading{A restart}
+If $T$ touches no current row, $Q\cup\{T\}$ is a packing of
+size $|P|+1$. This cannot happen when $P$ is maximum,
+proving the first assertion. Otherwise start another phase
+with this larger reference packing and a fresh marking.
+
+Starting at the empty packing, at most $\nu$ restarts and
+$\nu(\nu+1)/2$ switches suffice, where $\nu$ is the maximum
+packing size. Direct scans suffice for the tests. Section~3
+supplies the marking algorithm. This proves Theorem~1.
+\hfill$\square$
+
+\newsec{3}{Obtaining a marking}
+Call a member \emph{loose} if it contains a face of degree
+one. Mark the loose rows of $P$ on such faces. On the left of
+a bipartite graph take the other rows of $P$. On the right
+take the members outside $P$. Join $X$ to $Y$ when $X\cap Y$
+is a face of degree two.
+
+A matching saturating the left side gives a marking by
+taking the corresponding common faces. Conversely, in any
+marking the rows on the left must have distinct second
+members on their lists. Thus the test is exact for a given
+packing. One can use the usual augmenting path algorithm.
+
+\heading{A test on the family alone}
+For each nonloose $X$, distribute weight one over its
+neighbours $Y$ across degree-two faces, before choosing a
+packing. Here $Y$ may be loose. Denote the nonnegative
+weights by $w_{XY}$, setting all other entries to zero.
+Write $X=Y-a+z$ for deleting $a$ and inserting $z$. Require
+at each $Y$
+\[
+   \sum_{z\notin Y}\ \max_{a\in Y} w_{Y-a+z,Y}\ \le\ 1 . \tag{1}
+\]
+The sum ranges over the ground set, with nonexistent
+sources contributing zero. We call this the pressure test.
+
+\heading{Lemma 2}
+If (1) is feasible then every packing has a marking,
+also in every subfamily.
+
+\heading{Proof}
+Take any subset $D$ of the left side. For fixed $Y,z$ at
+most one sender $Y-a+z$ belongs to $D$. Indeed two such
+members share $z$ and the $k-2$ points left in $Y$ after
+both deletions. Thus $Y$ receives at most one unit from $D$.
+All the weight goes outside $P$.
+
+\newsec{4}{Restrictions and a dual certificate}
+Summing shows $|N(D)|\ge|D|$, so Hall's theorem gives the
+matching. If members are deleted, keep the weights of each
+surviving sender still nonloose. None of its positive
+destinations was deleted, as the corresponding face would
+have become exclusive to the sender. Discard all other
+weights. The loads in (1) do not increase.\hfill$\square$
+
+\heading{Examples}
+It suffices that each member contain exactly one face of
+degree at most two. The degree-two contacts then pair up
+the nonloose members. More generally one may use directed
+cycles of any length at least two on disjoint groups of
+members, sending a unit to the next member across a
+degree-two face, provided every nonloose member is included.
+Loose members need send nothing.
+
+\heading{Lemma 3}
+The pressure test is feasible exactly when, for all
+nonnegative weights $p_X$ on the nonloose members,
+\[
+   \sum_X p_X \ \le\
+   \sum_{Y\in\F} \max_{z\notin Y}
+       \sum_{\substack{X=Y-a+z,\ a\in Y\\
+                       \deg(X\cap Y)=2}}p_X . \tag{2}
+\]
+Set $p_X=0$ elsewhere and take an empty maximum as zero.
+
+\heading{Proof}
+At each $Y$ allocate nonnegative amounts $h_{Yz}$ of total
+at most one. A sender $X=Y-a+z$ across a degree-two face may
+use up to $h_{Yz}$ independently of the other senders of
+that tip. This is equivalent to (1), by taking the maxima
+there as $h_{Yz}$ in one direction. Each sender needs
+total available capacity at least one, since a surplus can
+be discarded independently for each sender.
+
+\newsec{5}{What the maximum over tips permits}
+The attainable vectors of available capacities form a compact
+convex set. If this set misses the closed orthant of vectors
+at least one in each coordinate, strict separation gives a
+linear functional whose maximum over the capacity set is
+less than its infimum over that orthant. The coefficients
+$p_X$ must be nonnegative for the infimum to be finite.
+The infimum is the left side of (2). The maximum is the
+right side, since each $Y$ can put its entire unit at a best
+tip, or spend nothing if there is none. Conversely such a
+strict gap rules out feasibility.\hfill$\square$
+
+\heading{Two sources and one receiver}
+Write strings for sets. Take the triples
+\[
+           012,\ 013,\ 023,\ 134,\ 135,\ 234,\ 235,\ 034 .
+\]
+Only $013$ and $023$ are nonloose. Both must send to $012$.
+They use different faces but have the same tip $3$.
+They cannot occur together in a packing. The pressure is one,
+although the total weight arriving is two.
+
+\heading{A genuine obstruction to the test}
+Start with $012,013,024$. On each of the pairs
+$03,13,04,24$ add two triples, using a distinct new point for
+each of these eight additions. The nonloose triples $013$
+and $024$ can occur together. Each has only the destination
+$012$, now with different tips. Taking weight one on both
+gives $2>1$ in (2). The packing consisting of those two
+triples has no marking. This example separates the two
+situations without making a claim about a violation of the
+covering inequality.
+
+\newsec{6}{Lifting a cover that omits a packing}
+Let $\HH$ be a finite family of distinct $K$-sets, $K\ge3$.
+For a nonempty core $A$ of size $s\le K-2$, put $k=K-s$ and
+take the link
+\[
+       \F=\{X\ol A:X\in\HH,\ A\subset X\}.
+\]
+Suppose it has a packing $P$ of size $p$ and a family $C$ of
+at most $(k-1)p$ faces covering $\F\ol P$. No maximality
+is needed here. Lift the rows to
+$\widehat P=\{U\cup A:U\in P\}$. This is a packing.
+Buy the following faces of size $K-1$.
+\[
+ \{f\cup A:f\in C\}\ \cup\
+ \{U\cup(A\ol\{a\}):U\in P,\ a\in A\}.
+\]
+The cost is at most $(k-1+s)p=(K-1)p$. All members through
+$A$ are paid for, including the lifted rows since $s>0$.
+Every member touching a lifted row is also paid for.
+Indeed, a common face either contains $A$ or is one of
+the faces in the second collection. All residual members
+therefore avoid $\widehat P$.
+
+\heading{Why the reference matters}
+With link $\{012,013\}$ and $P=\{012\}$ mark $01$.
+The switch to $013$ leaves the payments $03,13$. For
+$A=\{9\}$ they lift to $039,139$. The last payment must
+cover $0129$, which $012$ does. Using $013$ instead would
+miss it.
+
+\heading{Attribution}
+This is the link argument of Davis and contributors
+\cite{link} with all points of $A$ restored together.
+The allowance of the reference packing is essential to
+our use of that argument.
+
+\newsec{7}{A sufficient condition for decomposition}
+\heading{Theorem 4}
+Suppose $\HH$ can be emptied by repeating the following
+operation. Choose a nonempty core $A$ as in Section~6 with
+nonempty link passing (1), and remove all members containing
+$A$. Then the original family admits a packing $M$ and a cover
+with at most \mbox{$(K-1)|M|$} faces.
+
+\heading{Proof}
+Use Theorem~1 and Lemma~2 in each link, then apply
+Section~6 and discard every paid member. This may delete
+more than the stated operation. Each later link is thus a
+subfamily of its planned link, and Lemma~2 still applies.
+Skip empty links. The lifted packings combine, as each
+avoids all earlier ones. Covers combine at the claimed cost.
+The empty family uses the empty packing and cover.
+\hfill$\square$
+
+The order can be chosen greedily. After any allowed
+deletion one can still use the remaining part of any
+successful schedule, skipping empty steps. Each step
+removes at least one member. For fixed $K$ one may enumerate
+cores within the current members. Test (1) by linear
+programming with the variables $h_{Yz}$ of Section~4.
+This gives a polynomial procedure on explicit families.
+
+\heading{Erdős--Sauer}
+For a simple $r$-uniform hypergraph $G$ on $n$ points,
+$r\ge2$, take $K=r+1$ and let $\HH$ consist of its simplices,
+the $K$-sets with every $r$-subset an edge.
+Delete the edges in the constructed cover. This leaves
+a simplex-free hypergraph. Thus
+\[
+              |G|-r|M| \le \ex_r(n,\K).
+\]
+The left side counts pieces if each member of $M$ supplies
+one complete hypergraph and every unused edge supplies one.
+
+\newsec{8}{An unbounded example and a direct criterion}
+\heading{An example}
+Take all triples using three different parts of a complete
+four-partite system with part sizes $a,2,b,c$, where
+$a,b,c\ge4$. Its tetrahedra use one point of each part.
+Use each point of the first part as a one-point core.
+In its planned link each triple has exactly one pair of
+degree two, and its other pair degrees are $b,c$.
+Theorem~4 applies even as all three of $a,b,c$ grow.
+Each original tetrahedron has just one face of degree at
+most two. This illustrates the reach of the test. The example
+also has elementary partite descriptions.
+
+\heading{Theorem 5}
+For a separate sufficient condition, return to any family
+$\F$ of $k$-sets with $k\ge3$. Suppose some maximum packing
+$M$ has two faces of degree at most two in each row.
+Then $\F$ itself has a face cover of cost at most
+$(k-1)|M|$. There is no restriction on the other degrees,
+and the two faces need only exist on the packed rows.
+
+\heading{Proof}
+In each row set aside two such faces, buying the other
+$k-2$. In particular all rows are paid for.
+Form a bipartite graph on $M$ and the remaining unpaid
+members, joining a row to each member touching it.
+Each row has degree at most two. Indeed each contact uses
+one of its two reserved faces and that face already occurs
+in the row.
+
+In a connected component with $u$ rows and $t$ unpaid
+members we obtain
+\[
+                        u+t-1\le 2u.
+\]
+If $t\le u$, buy a face for each of the $t$ members.
+
+\newsec{9}{The extra member in a component}
+If $t=u+1$, two of the $t$ members touch. Otherwise
+all $t$ could replace the $u$ rows, as they avoid every row
+outside their component. This would enlarge $M$.
+Pay for the touching pair by a common face, then for all
+others individually. This costs $t-1=u$. Summing gives
+the remaining budget $|M|$.\hfill$\square$
+
+\heading{A constructive form}
+For an arbitrary starting packing with the two faces
+available on each row, the same argument gives either
+a cover at the stated cost or a strictly larger packing.
+If every member has two such faces, start from the empty
+packing and repeat after any increase. There are at most
+$\nu$ increases. More generally the same component argument
+works after buying any $k-2$ faces per row if $t\le u+1$ in each
+component.
+
+\heading{Scope}
+These are sufficient conditions for cases of Problem~719
+\cite{er,bloom}. Theorem~5 and the conclusion of Theorem~4
+give cases of the stronger packing and covering inequality
+of Aharoni and Zerbib~\cite[Conjecture~1.10]{az}.
+Theorem~1 by itself controls only the family outside a
+packing. Neither marking nor the link test is assumed
+automatic in arbitrary families.
+
+For $k=3$, Davis and contributors~\cite{spine} prove the
+factor two for graphs whose every triangle has at most one
+edge of multiplicity at least three. They include a
+quantitative refinement. Theorem~5 uses a condition on
+one maximum packing in arbitrary set families. The marking
+test for links can work with just one low-degree face
+per member. Related uniform bounds on degrees of simplex
+faces appear in~\cite{multi}.
+
+\newsec{10}{Reproducibility}
+The mathematical proofs above are independent of the
+following finite checks. The code, instructions and expected
+output for the article are available at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the root of
+that repository.
+
+\heading{Enumeration}
+On five labelled points we tested all 1024 families at
+each of $k=2,3$. In each rank there are 9984 pairs of a
+family and a packing in it. The augmenting path test agreed
+with enumeration of the choices of markers throughout.
+The switch procedure was checked on all 2551 and 3916
+pairs respectively with a maximum packing admitting markers,
+using one computed marking per pair.
+
+\heading{Independent conditions}
+The tests include 384 restrictions of the common-tip
+example and a seven-cycle, 3888 lifts to families with
+members outside the core, and the four-partite example
+of Section~8 at sizes $6,2,7,8$. The direct two-face
+algorithm returned a cover or a larger packing on all 8284
+applicable inputs among the triple families above.
+
+The code checks the strict dual inequality in Section~5.
+Fifteen negative controls include the wrong reference
+in Section~6, overlapping lists, excessive pressure, and
+a purported dual obstruction with no strict gap.
+
+\heading{Authorship}
+Javi Lopez directed the investigation with extensive
+assistance from OpenAI Codex in research, proofs, code,
+testing, drafting and revision. The author takes
+responsibility for the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{spine} C. Davis and contributors.
+\href{https://itsdavis.com/solved-conjectures/results/tuza-single-spine-triangles/proof/}{Tuza's conjecture when no triangle has two high-multiplicity edges}.
+\bibitem{multi} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\end{thebibliography}
+\endgroup
+\end{document}
