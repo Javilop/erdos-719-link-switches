@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Public checks](https://github.com/Javilop/erdos-719-link-switches/actions/workflows/verify.yml) · [Erdős Problem 719](https://www.erdosproblems.com/719)
+[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4](LEAN.md) · [Public checks](https://github.com/Javilop/erdos-719-link-switches/actions/workflows/verify.yml) · [Erdős Problem 719](https://www.erdosproblems.com/719)
 
 ## Result
 
@@ -19,7 +19,7 @@ This is a **partial result** on the decomposition problem. The hypotheses constr
 
 ## Verification
 
-The proofs are in the article. The finite computations are reproducible checks. With Python 3.10 or later, from this directory run
+The [Lean 4 supplement](LEAN.md) proves the covering bounds in Theorems 1, 4 and 5 and the two restricted decomposition statements. It uses integer capacities for the pressure test. The article gives the algorithmic analysis and the duality argument. The finite computations are reproducible checks. With Python 3.10 or later, from this directory run
 
 ```sh
 shasum -a 256 -c SHA256SUMS
