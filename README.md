@@ -33,3 +33,7 @@ python3 -B checks/verify.py
 The paper uses the link argument of C. Davis and contributors. See the [sources](THIRD-PARTY-NOTICES.md) and the bibliography for scope and related work. Javi Lopez directed the research with extensive assistance from OpenAI Codex in mathematics, research, programming, checks, drafting and revision.
 
 [MIT license for code](LICENSE) · [CC BY 4.0 for text and data](LICENSE-DATA)
+
+## Correction to the comparison
+
+The correction in version 1.1.1 concerns the comparison with [Aharoni and Zerbib, Conjecture 1.10](https://arxiv.org/abs/1611.07497). For rows of size *j*, the factor *j* − 1 used for Erdős–Sauer coincides with their conjectured factor ⌈(*j* + 1)/2⌉ for *j* = 3 and 4. Their factor is smaller from *j* = 5 on. The inequalities proved here and the formal statements are unchanged.
